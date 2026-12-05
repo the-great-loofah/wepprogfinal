@@ -1,5 +1,5 @@
 import { Landing } from "../pages/Landing";
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom"; //Whats the 
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom"; //I like my export functions as unique ids in all files
 import { Menu } from "../pages/Menu";
 
 function App(){
