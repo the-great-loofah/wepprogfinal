@@ -3,45 +3,47 @@ import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom"; //I li
 import { Menu } from "../pages/Menu";
 import { createContext, useState } from "react";
 import { Order } from "../pages/order";
+import { useAuth } from "../api/AuthContext";
+import { SignIn } from "../pages/Signin";
+import { Reservations } from "../pages/Reservation";
+import "./index.css"
+import { Logout } from "../pages/Logout";
+import { Signup } from "../pages/Signup";
+import { AddItem } from "../pages/AddMenuItem";
 
 //=================================================CONTEXT PROVIDER
 
-export const cartContext = createContext(); //setting up context is abysmal, there is SO MUCH TO DO.
-
-export function CartProvider({children}) //The provider function
-{
-    const [cartItem, setCartItem] = useState([])
-
-    const addItem = (item) =>
-    {
-        setCartItem((menuItem) => [...menuItem, item]) //saves the current list as menuitem and adds menu item arguement (string in this case)
-    }
-
-    //whatever this is supposed to do, mechanically I have no idea but indicates that the variable and function can be passed to the children
-    return(
-        <cartContext.Provider value={{cartItem, addItem}}> 
-            {children}
-        </cartContext.Provider>
-    )
-}
 
 function App(){
-    
-
+    const {user} = useAuth()
+    console.log(user)
     return(<>
     {/* <Landing/> */}
     {/*snippet allowing data to pass between included components*/}
-    <CartProvider>
         {/* <Menu/> */}
-        <BrowserRouter> 
+        
         {/*Struggling to understand why nav and routes isnt a single element type, why would you ever have one without the other?*/}
         <div>
-            <nav>
-                <div>
+            <nav className="nav">
                     <NavLink to ="/">Home</NavLink>
-                    <NavLink to="/Menu">Menu</NavLink>
-                    <NavLink to="/Order">Order Now!</NavLink>
-                </div>
+                    <NavLink to="/Menu">Browse Our Menu</NavLink>
+                    
+                    {/*This awful if statement checks to see if a user is an admin to display the add to menu system */}
+                    {user !=null && user.isadmin == 1 ? (<> 
+                        <NavLink to="/Order">Order Now!</NavLink>
+                        <NavLink to="/Reservations">Make a reservation</NavLink>
+                        <NavLink to="Logout">Logout</NavLink>
+                        <NavLink to="/AddMenuItem">Add to menu</NavLink>
+                    </>): user ? (<>
+                        <NavLink to="/Order">Order Now!</NavLink>
+                        <NavLink to="/Reservations">Make a reservation</NavLink>
+                        <NavLink to="Logout">Logout</NavLink>   
+                    </>):(<>
+                    <NavLink to="/SignIn">Signin</NavLink>
+                    <NavLink to="Signup">Signup</NavLink>
+                    </>
+                    )}
+
             </nav>
         </div>
 
@@ -49,10 +51,12 @@ function App(){
             <Route path="/" element={<Landing/>}/>
             <Route path="/Menu" element={<Menu/>}/>
             <Route path="/Order" element={<Order/>}/>
-        </Routes>
-        
-        </BrowserRouter>        
-    </CartProvider>
+            <Route path="/Signin" element={<SignIn/>}/>
+            <Route path="/Reservations" element={<Reservations/>}/>
+            <Route path="/Logout" element={<Logout/>}/>
+            <Route path="/Signup" element={<Signup/>}/>
+            <Route path="/AddMenuItem" element={<AddItem/>}/>
+        </Routes>   
 
     </>)
     

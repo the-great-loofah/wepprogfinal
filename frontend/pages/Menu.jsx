@@ -1,6 +1,5 @@
 import { useContext, useEffect } from "react";
 import { useState } from "react"
-import { cartContext } from "../src/App";
 
 export function Menu(){
     const [menu, setMenu]=useState([]) //array of objects since Im pulling multiple discrete items
@@ -67,7 +66,8 @@ export function Menu(){
 //======================================================================================
     return(<>
     <h1>Menu!</h1>
-    <h2>Select your items, choose quantities in the cart!</h2>
+    <img src="./src/assets/webprogfinal.jpg"/>
+    <h2>Filter to match your dietary needs!</h2>
     <select value={filter} onChange={handleFilter}>
         <option value=''></option>
         <option value='vegan'>Vegan Friendly</option>
