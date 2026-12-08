@@ -69,7 +69,7 @@ export function Menu(){
     <img src="./src/assets/webprogfinal.jpg"/>
     <h2>Filter to match your dietary needs!</h2>
     <select value={filter} onChange={handleFilter}>
-        <option value=''></option>
+        <option value=''>All</option>
         <option value='vegan'>Vegan Friendly</option>
         <option value='gluten'>Gluten Friendly</option>
         <option value='dessert'>Desserts</option>

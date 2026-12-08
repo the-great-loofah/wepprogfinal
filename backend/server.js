@@ -103,7 +103,7 @@ app.post("/signup", async (req,res)=>{
 app.post("/additem", AuthCheck, async (req,res)=>{
     try{
         const {name, price, vegan, gluten, calories, category} = req.body
-        if(req.body.vegan == false){req.body.vegan = 0}else{req.body.vegan = 1}
+        if(req.body.vegan == false){req.body.vegan = 0}else{req.body.vegan = 1} //Probably the corwning achievement of jank
         if(req.body.gluten == false){req.body.gluten = 0}else{req.body.gluten = 1}
         const sql = "INSERT INTO menu (food_name, food_price, food_vegan, food_glutenfree, food_calories, category) VALUES(?,?,?,?,?,?)"
         const [result] = await pool.execute(sql,[name, price, vegan, gluten, calories, category])
@@ -115,6 +115,22 @@ app.post("/additem", AuthCheck, async (req,res)=>{
         res.status(500).json({message:"Something went wrong"})
     }
 })
+
+app.post("/reservations/set", async (req,res)=>{
+    try{
+        const {loggedUser, slotId} = req.body
+        const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ?"
+        const [result]=  await pool.execute(sql,[loggedUser, slotId])
+        console.log(result)
+        res.json({message:"Reservation created"})
+    }
+    catch(error){
+        console.error("reservations error", error)
+        res.status(500).json({message:"Something went wrong"})
+    }
+})
+
+
 
 //===================================================================GETS==========================================================
 app.get("/", (req,res)=>{
@@ -136,6 +152,32 @@ app.get("/reservations", async(req,res)=>{
     {
         console.log(error)
         res.status(500).json({message:"unable to get reservations", error:error.message})
+    }
+})
+
+app.post("/reservations/my", async (req,res)=>{
+    try{
+        const {loggedUser} = req.body
+        const sql = "SELECT*FROM reservations WHERE reservation_user_id = ?"
+        const [result] = await pool.execute(sql,[loggedUser])
+        res.json(result)
+    }
+    catch(error)
+    {
+        console.log(error)
+        res.status(500).json({message:"unable to get your reservations", error:error.message})
+    }
+})
+
+app.post("/reservations/remove", async (req,res)=>{
+    try{
+        const{loggedUser, slotId} = req.body
+        const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ? AND reservation_user_id = ?"
+        const [result] = await pool.execute(sql,[null, slotId, loggedUser])
+    }
+    catch(error){
+        console.log(error)
+        res.status(500).json({message:"unable to delete your reservation, we really want you here", error:error.message})
     }
 })
 //----------------------------------------------------------------------MENU

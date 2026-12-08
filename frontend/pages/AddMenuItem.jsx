@@ -63,7 +63,7 @@ export function AddItem(){
 
 
         <label>what category?</label>
-        <select value={category} onChange={setCategory}>
+        <select value={category} onChange={(e)=>setCategory(e.target.value)}>
             <option value='appetizer'>appetizer</option>
             <option value='main'>main</option>
             <option value='dessert'>dessert</option>
