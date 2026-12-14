@@ -21,9 +21,15 @@ export function Reservations(){
             }
 
             const data = await response.json();
+                for(let i = 0; i<data.length;i++)
+                {
+                data[i].reservation_time = data[i].reservation_time.slice(0, -5)
+                data[i].reservation_time = data[i].reservation_time.replaceAll('T', ' ')
+                data[i].reservation_time = data[i].reservation_time.replaceAll('Z', ' ')
+                }
             setReservations(data);
             
-            setLoggedUser(user.userId)
+            setLoggedUser(user.userId) //If a user is logged in and has acitve reservations, this will also populate the screen
             const res = await fetch(`http://localhost:5000/reservations/my`,{
                 method:"POST",
                 headers:{"Content-Type": "application/json"},
@@ -35,6 +41,12 @@ export function Reservations(){
             }
 
             const mydata = await res.json();
+            for(let i = 0; i<mydata.length;i++)
+                {
+                mydata[i].reservation_time = mydata[i].reservation_time.slice(0, -5)
+                mydata[i].reservation_time = mydata[i].reservation_time.replaceAll('T', ' ')
+                mydata[i].reservation_time = mydata[i].reservation_time.replaceAll('Z', ' ')
+                }
             setMyReservation(mydata)
             
         }

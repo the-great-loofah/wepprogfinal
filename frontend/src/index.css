@@ -20,3 +20,10 @@ ul{
 img{
   max-width: 100%;
 }
+
+.bot{
+  position: fixed;
+  z-index: 10;
+  top:70%;
+  right:20%
+}

@@ -10,6 +10,7 @@ import "./index.css"
 import { Logout } from "../pages/Logout";
 import { Signup } from "../pages/Signup";
 import { AddItem } from "../pages/AddMenuItem";
+import { ChatBot } from "../pages/ChatBot";
 
 //=================================================CONTEXT PROVIDER
 
@@ -45,6 +46,9 @@ function App(){
                     )}
 
             </nav>
+        </div>
+        <div className="bot">
+            <ChatBot/>
         </div>
 
         <Routes>
