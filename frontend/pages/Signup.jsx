@@ -46,6 +46,8 @@ export function Signup(){
     }
 
     return(<>
+    <h1>Ready to join?</h1>
+    <img src="./src/assets/webprogfinal.jpg"/>
         <form onSubmit={Handle}>
         <label>Enter your first name</label>
         <input type="text" value={fName} onChange={(e)=>setFName(e.target.value)} required/>

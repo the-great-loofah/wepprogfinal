@@ -24,7 +24,7 @@ const sessionStore = new SQLStore({
 
 app.use(cors(
     {origin:"http://localhost:5173",
-credentials: true}))
+credentials: true}));
 app.use(session({key:"user",
     secret:"finalproj",
     store:sessionStore,
@@ -52,15 +52,22 @@ app.post("/signin", async(req,res)=>{
 
         req.session.user = {userId:user.user_id, email: user.user_email, isadmin: user.user_isadmin}
 
+        req.session.save((e) =>{
+            if(e)
+            {
+                console.log("session error", e)
+            }
         res.json({message:"sign is was successful", user: req.session.user})
         console.log("signin success")
+        })
+
     }
     catch(error){
         res.status(500).json({message: "sign in failure"})
     }
 })
 
-app.post("/signout", (req,res)=>{
+app.post("/signout",AuthCheck ,(req,res)=>{
     req.session.destroy((error)=>{
         if(error)
         {
@@ -78,8 +85,16 @@ function AuthCheck(req,res,next){
 
     next();
 }
+
+function AdminCheck(req,res,next){ //checks is a user is an admin
+    if(req.session.user.isadmin != 1){
+        return res.status(401).json({message:"How did you get here?"})
+    }
+    next();
+        
+}
 //----------------------------------------------------
-app.get("/profile", AuthCheck, (req,res)=>{
+app.get("/profile", (req,res)=>{
     res.json({user:req.session.user})
 })
 
@@ -90,7 +105,7 @@ app.post("/signup", async (req,res)=>{
         const {fName, lName, email, password, admin} = req.body;
         const sql = "INSERT INTO users (user_fname, user_lname, user_email, user_password, user_isadmin) VALUES(?,?,?,?,?)"
         const [result] = await pool.execute(sql, [fName, lName, email, password, admin])
-        console.log(result)
+        // console.log(result) //DEBUG
 
         res.json({message:"signup was successful"})
     }
@@ -100,7 +115,7 @@ app.post("/signup", async (req,res)=>{
     }
 })
 
-app.post("/additem", AuthCheck, async (req,res)=>{
+app.post("/additem", async (req,res)=>{
     try{
         const {name, price, vegan, gluten, calories, category} = req.body
         if(req.body.vegan == false){req.body.vegan = 0}else{req.body.vegan = 1} //Probably the corwning achievement of jank
@@ -116,12 +131,12 @@ app.post("/additem", AuthCheck, async (req,res)=>{
     }
 })
 
-app.post("/reservations/set", async (req,res)=>{
+app.post("/reservations/set",async (req,res)=>{
     try{
         const {loggedUser, slotId} = req.body
         const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ?"
         const [result]=  await pool.execute(sql,[loggedUser, slotId])
-        console.log(result)
+        // console.log(result) //DEBUG
         res.json({message:"Reservation created"})
     }
     catch(error){
@@ -142,7 +157,7 @@ app.get("/profilecheck", AuthCheck,(req,res)=>{
 })
 
 //----------------------------------------------------------------------RESERVATIONS
-app.get("/reservations", async(req,res)=>{
+app.get("/reservations",AuthCheck,async(req,res)=>{
     try
     {
         const [rows] = await pool.execute("SELECT * FROM reservations WHERE reservation_user_id is null")
@@ -154,7 +169,32 @@ app.get("/reservations", async(req,res)=>{
         res.status(500).json({message:"unable to get reservations", error:error.message})
     }
 })
+//========================================================ADMIN
+app.get("/reservations/all",AdminCheck,async(req,res)=>{
+    try
+    {
+        const [rows] = await pool.execute("SELECT reservations.reservation_time, users.user_fname, users.user_id FROM reservations JOIN users ON users.user_id = reservations.reservation_user_id WHERE reservation_user_id IS NOT NULL")
+        res.json(rows)
+    }
+    catch(error)
+    {
+        console.log(error)
+        res.status(500).json({message:"unable to get reservations", error:error.message})
+    }
+})
 
+app.post("/reservations/aremove", async (req,res)=>{
+    try{
+        const{slotId} = req.body
+        const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ?"
+        const [result] = await pool.execute(sql,[null, slotId])
+    }
+    catch(error){
+        console.log(error)
+        res.status(500).json({message:"unable to delete your reservation, we really want you here", error:error.message})
+    }
+})
+//===============================================================
 app.post("/reservations/my", async (req,res)=>{
     try{
         const {loggedUser} = req.body
@@ -172,6 +212,12 @@ app.post("/reservations/my", async (req,res)=>{
 app.post("/reservations/remove", async (req,res)=>{
     try{
         const{loggedUser, slotId} = req.body
+            if (!loggedUser || !slotId) {
+      return res.status(400).json({ 
+        message: "Missing loggedUser or slotId", 
+        received: req.body 
+      });
+    }
         const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ? AND reservation_user_id = ?"
         const [result] = await pool.execute(sql,[null, slotId, loggedUser])
     }
@@ -233,6 +279,6 @@ app.get("/menu/dessert", async (req,res)=>{
     }
 })
 //==========================================================CONFIG
-app.listen(port , ()=>{
+app.listen(port , ()=>{ //this must be here or nothing works
     console.log(`${port}`)
 })

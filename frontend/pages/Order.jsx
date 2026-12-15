@@ -38,6 +38,8 @@ export function Order(){
 
     return(<>
         <h1>Ready to order?</h1>
+        <h1>UNDER CONSTRUCTION</h1>
+        <img src="./src/assets/webprogfinal.jpg"/>
         <ul>
             {menu.map(menuitem=>(
                 <li key={menuitem.food_id}> {menuitem.food_name}: ${menuitem.food_price} <button onClick={HandleItem(menuitem.food_id)}>Add Item</button></li>))}

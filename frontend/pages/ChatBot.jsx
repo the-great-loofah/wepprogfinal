@@ -5,9 +5,9 @@ export function ChatBot(){
     const [queryResponse, setQueryResponse] = useState("Hello! I am Amrita, the not so AI chat bot, place your question in the input box and allow me to help!");
     const [userQuery, setUserQuery]=useState("")
     const [querySwitch, setQuerySwitch]=useState(0)
-    const searchTerms = [ {word:'vegan', case: 1}, {word:'gluten', case:2}, {word:'dessert', case:3}, {word:'reservation', case: 4}, {word:'time', case: 4}]
-    const [serverResponse, setServerResponse] = useState([])
-    const [responseString, setResponseString]=useState("")
+    const searchTerms = [ {word:'vegan', case: 1}, {word:'gluten', case:2}, {word:'dessert', case:3}, {word:'reservation', case: 4}, {word:'time', case: 4}, {word:'book', case: 4}]
+    // const [serverResponse, setServerResponse] = useState([])
+    // const [responseString, setResponseString]=useState("")
     // const [serverReponseObject, setServerResponseObject]=useState("")
 
     // function ClearData(e){

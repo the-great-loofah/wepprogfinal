@@ -11,6 +11,7 @@ import { Logout } from "../pages/Logout";
 import { Signup } from "../pages/Signup";
 import { AddItem } from "../pages/AddMenuItem";
 import { ChatBot } from "../pages/ChatBot";
+import { ManageReservations } from "../pages/ManageReservations";
 
 //=================================================CONTEXT PROVIDER
 
@@ -29,12 +30,13 @@ function App(){
                     <NavLink to ="/">Home</NavLink>
                     <NavLink to="/Menu">Browse Our Menu</NavLink>
                     
-                    {/*This awful if statement checks to see if a user is an admin to display the add to menu system */}
+                    {/*This awful if statement checks to see if a user is an admin to display the add to menu system, another layer of security */}
                     {user !=null && user.isadmin == 1 ? (<> 
                         <NavLink to="/Order">Order Now!</NavLink>
                         <NavLink to="/Reservations">Make a reservation</NavLink>
                         <NavLink to="Logout">Logout</NavLink>
                         <NavLink to="/AddMenuItem">Add to menu</NavLink>
+                        <NavLink to="/ManageReservations">Manage users Reservations</NavLink>
                     </>): user ? (<>
                         <NavLink to="/Order">Order Now!</NavLink>
                         <NavLink to="/Reservations">Make a reservation</NavLink>
@@ -60,6 +62,7 @@ function App(){
             <Route path="/Logout" element={<Logout/>}/>
             <Route path="/Signup" element={<Signup/>}/>
             <Route path="/AddMenuItem" element={<AddItem/>}/>
+            <Route path="/ManageReservations" element={<ManageReservations/>}/>
         </Routes>   
 
     </>)

@@ -14,7 +14,11 @@ export function Reservations(){
     {
         try
         {
-            const response = await fetch(`http://localhost:5000/reservations`) //just hardcoding this here, will change later if I dont forget
+            const response = await fetch(`http://localhost:5000/reservations`,{
+                method: "GET",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include"
+            }) //just hardcoding this here, will change later if I dont forget
             if(!response.ok)
             {
                 throw new Error("Cant get reservations!")
@@ -82,6 +86,7 @@ export function Reservations(){
             const response = await fetch(`http://localhost:5000/reservations/set`,{
                 method:"POST",
                 headers:{"Content-Type": "application/json"},
+                credentials:"include",
                 body:JSON.stringify({loggedUser, slotId})
             })
 
@@ -100,14 +105,16 @@ export function Reservations(){
 
     //-------------------------------------------------------Page Renders
     useEffect(()=>{
-        GetReservation(),[]
+     GetReservation(),[]
         // for(i = 0; i<reservations.length;i++){
         //     reservations[i].reservation_time
         // }
+
     })
     //===========================================================
     return(<>
     <h1>Make a reservation!</h1>
+    <img src="./src/assets/webprogfinal.jpg"/>
     <ul>
         {reservations.map(reservationitem=>(
             <li key={reservationitem.reservation_slot_id}> {reservationitem.reservation_time} <button onClick={()=>SetReservation(reservationitem.reservation_slot_id)}>Book This Slot</button></li>

@@ -12,6 +12,7 @@ export function Logout(){
     }
 
     return(<>
+    <img src="./src/assets/webprogfinal.jpg"/>
     <button onClick={HandleLogout}>Logout</button>
     </>)
 }

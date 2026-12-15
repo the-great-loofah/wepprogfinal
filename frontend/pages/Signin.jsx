@@ -36,7 +36,9 @@ export function SignIn(){
         }
     }
 
-    return(<>   
+    return(<>
+    <h1>Welcome back!</h1>
+    <img src="./src/assets/webprogfinal.jpg"/>   
         <form onSubmit={handle}>
             <h1>Signin</h1>
             <label>Enter your Email </label>
