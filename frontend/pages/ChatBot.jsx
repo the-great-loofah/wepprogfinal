@@ -22,8 +22,8 @@ export function ChatBot(){
 
     async function QueryReponse(e) {
         e.preventDefault()
-        console.log(userQuery)
-        console.log(querySwitch)
+        // console.log(userQuery)
+        // console.log(querySwitch)
         userQuery.toLowerCase()
 
         
@@ -120,7 +120,7 @@ export function ChatBot(){
 
             case 4: try
             {
-                const response = await fetch(`http://localhost:5000/reservations`)
+                const response = await fetch(`http://localhost:5000/reservations/bot`)
                 if(!response.ok)
                 {
                 throw new Error("Cant get reservations!")
@@ -160,7 +160,7 @@ export function ChatBot(){
         </form>
 
         
-        <textarea value={queryResponse} onChange={()=>{}} rows={10} cols={20}/>
+        <textarea value={queryResponse} onChange={()=>{}} rows={10} cols={25}/>
     </>)
 }
     

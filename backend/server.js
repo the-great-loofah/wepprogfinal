@@ -52,7 +52,7 @@ app.post("/signin", async(req,res)=>{
 
         req.session.user = {userId:user.user_id, email: user.user_email, isadmin: user.user_isadmin}
 
-        req.session.save((e) =>{
+        req.session.save((e) =>{//USE OF AI FOR THIS Session Saving FIX. Google. (2026, 12,13). Google AI Overview[Google AI Overview, query: "Error: Session data not saving"]. www.google.com
             if(e)
             {
                 console.log("session error", e)
@@ -169,6 +169,19 @@ app.get("/reservations",AuthCheck,async(req,res)=>{
         res.status(500).json({message:"unable to get reservations", error:error.message})
     }
 })
+
+app.get("/reservations/bot",async(req,res)=>{
+    try
+    {
+        const [rows] = await pool.execute("SELECT * FROM reservations WHERE reservation_user_id is null")
+        res.json(rows)
+    }
+    catch(error)
+    {
+        console.log(error)
+        res.status(500).json({message:"unable to get reservations", error:error.message})
+    }
+})
 //========================================================ADMIN
 app.get("/reservations/all",AdminCheck,async(req,res)=>{
     try
@@ -183,7 +196,7 @@ app.get("/reservations/all",AdminCheck,async(req,res)=>{
     }
 })
 
-app.post("/reservations/aremove", async (req,res)=>{
+app.post("/reservations/aremove", AdminCheck,async (req,res)=>{
     try{
         const{slotId} = req.body
         const sql = "UPDATE reservations SET reservation_user_id = ? WHERE reservation_slot_id = ?"
@@ -195,7 +208,7 @@ app.post("/reservations/aremove", async (req,res)=>{
     }
 })
 //===============================================================
-app.post("/reservations/my", async (req,res)=>{
+app.post("/reservations/my",async (req,res)=>{
     try{
         const {loggedUser} = req.body
         const sql = "SELECT*FROM reservations WHERE reservation_user_id = ?"
